@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Монголын өнгө: серверээс ачаалагддаг, гараар бүрэн удирдагдах зургийн галерей (хайлт, ангилал, like, lightbox, хуудаслалт).">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="theme-color" content="#1f4e79">
+  <title>Монголын өнгө — галерей</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/counter.js">
+  <link rel="modulepreload" href="js/tabs.js">
+  <link rel="modulepreload" href="js/lightbox.js">
+  <link rel="modulepreload" href="js/utils.js">
+  <link rel="modulepreload" href="js/echo.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Үндсэн агуулга руу шилжих</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div>
+        <p class="eyebrow">Галерей · REST API</p>
+        <h1>Монголын өнгө</h1>
+      </div>
+      <div class="site-header__actions">
+        <p class="like-total" aria-live="polite">
+          <span aria-hidden="true">♥</span> Таалагдсан: <strong id="like-total">0</strong>
+        </p>
+        <a class="header-link" href="submit.php">＋ Зураг нэмэх</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    <h2 class="visually-hidden">Галерей</h2>
+
+    <div class="toolbar">
+      <form class="search" id="search-form" role="search">
+        <label class="search__label" for="search-input">Зураг хайх</label>
+        <input class="search__input" id="search-input" name="q" type="search"
+               autocomplete="off" maxlength="100" placeholder="ж: нуур, Улаанбаатар"
+               aria-describedby="search-echo">
+        <p class="search__echo" id="search-echo" aria-live="polite"></p>
+      </form>
+      <div class="sort">
+        <label class="search__label" for="sort">Эрэмбэ</label>
+        <select class="search__input" id="sort">
+          <option value="id">Анхны дараалал</option>
+          <option value="title">Нэрээр (А–Я)</option>
+          <option value="likes">Их таалагдсан</option>
+          <option value="new">Шинэ нь эхэндээ</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Ангилал">
+      <button class="tab" type="button" role="tab" id="tab-all" data-tab="all" aria-selected="true" aria-controls="gallery-panel">Бүгд</button>
+      <button class="tab" type="button" role="tab" id="tab-nature" data-tab="nature" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">Байгаль</button>
+      <button class="tab" type="button" role="tab" id="tab-city" data-tab="city" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">Хот</button>
+      <button class="tab" type="button" role="tab" id="tab-night" data-tab="night" aria-selected="false" aria-controls="gallery-panel" tabindex="-1">Шөнө</button>
+    </div>
+
+    <p class="alert alert--error" id="load-error" role="alert" hidden></p>
+
+    <section class="panel" id="gallery-panel" role="tabpanel" aria-labelledby="tab-all" aria-busy="true">
+      <!-- Өгөгдөл ирэхээс өмнө байр эзлэх skeleton (CLS-ээс сэргийлнэ) -->
+      <ul class="gallery" id="gallery">
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+        <li class="card card--skeleton" aria-hidden="true"><div class="card__open"></div><div class="card__body"><span></span></div></li>
+      </ul>
+      <p class="empty" id="empty" hidden>Илэрц олдсонгүй. Өөр үгээр хайж үзнэ үү.</p>
+      <nav class="pager" aria-label="Хуудаслалт">
+        <button class="button button--ghost" type="button" id="page-prev" disabled>← Өмнөх</button>
+        <p class="pager__status" id="page-status" aria-live="polite">&nbsp;</p>
+        <button class="button button--ghost" type="button" id="page-next" disabled>Дараах →</button>
+      </nav>
+    </section>
+
+    <section class="help" aria-labelledby="help-title">
+      <h2 id="help-title">Гарын товчлол</h2>
+      <dl class="help__list">
+        <div><dt><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Хайлт → эрэмбэ → tab → зураг → like → хуудас хооронд шилжих</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd></dt><dd>Ангилал (tab) солих</dd></div>
+        <div><dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd>Зураг томруулах, like дарах</dd></div>
+        <div><dt><kbd>←</kbd> <kbd>→</kbd> (lightbox)</dt><dd>Өмнөх / дараагийн зураг</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Lightbox хаах (focus нээсэн зураг руугаа буцна)</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="container">Лаб 14 · Frontend нь Node ба PHP сервер хоёуланд өөрчлөлтгүй ажиллана</p>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" data-lightbox-img alt="" width="1200" height="800">
+      <figcaption class="lightbox__caption" id="lightbox-caption" data-lightbox-caption aria-live="polite"></figcaption>
+    </figure>
+    <div class="lightbox__controls">
+      <button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Өмнөх зураг"><span aria-hidden="true">←</span></button>
+      <button class="lightbox__btn lightbox__btn--close" type="button" data-lightbox-close aria-label="Хаах (Esc)"><span aria-hidden="true">✕</span></button>
+      <button class="lightbox__btn" type="button" data-lightbox-next aria-label="Дараагийн зураг"><span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <noscript><p class="container">Галерей ажиллахын тулд JavaScript шаардлагатай. <a href="submit.php">Зураг нэмэх</a> хуудас JavaScript-гүй ажиллана.</p></noscript>
+</body>
+</html>

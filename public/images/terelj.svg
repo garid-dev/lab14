@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d6f5"/><stop offset="1" stop-color="#eef8ff"/></linearGradient></defs>
+<rect width="1200" height="800" fill="url(#sky)"/>
+<polygon fill="#7d8d6a" points="0,800 0,362 80,326 160,324 240,388 320,371 400,240 480,409 560,399 640,385 720,357 800,291 880,367 960,318 1040,256 1120,413 1200,303 1200,800"/><ellipse cx="760" cy="440" rx="120" ry="150" fill="#8c8173"/><ellipse cx="740" cy="380" rx="60" ry="40" fill="#a1968a"/><polygon fill="#4c7a3a" points="0,800 0,558 80,562 160,571 240,557 320,596 400,569 480,609 560,558 640,591 720,618 800,586 880,554 960,568 1040,560 1120,572 1200,606 1200,800"/><polygon fill="#2f5a2a" points="150,560 125,640 175,640"/><polygon fill="#2f5a2a" points="220,580 195,660 245,660"/><polygon fill="#2f5a2a" points="1010,560 985,640 1035,640"/><polygon fill="#2f5a2a" points="1080,590 1055,670 1105,670"/>
+</svg>

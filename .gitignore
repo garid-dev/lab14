@@ -1,0 +1,6 @@
+node_modules/
+# Ажиллах үеийн өгөгдөл (seed-ээс автоматаар үүснэ)
+data/photos.json
+node-server/photos.json
+.DS_Store
+Thumbs.db

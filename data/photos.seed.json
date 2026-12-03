@@ -1,0 +1,101 @@
+[
+    {
+        "id": 1,
+        "title": "Хөвсгөл нуур",
+        "place": "Хөвсгөл",
+        "category": "nature",
+        "likes": 12,
+        "src": "images/khuvsgul.svg",
+        "alt": "Цэнхэр нуурын эрэг дээрх ногоон уулс, нартай тэнгэр",
+        "description": "",
+        "created_at": "2026-11-01T09:00:00+08:00"
+    },
+    {
+        "id": 2,
+        "title": "Алтайн оргилууд",
+        "place": "Баян-Өлгий",
+        "category": "nature",
+        "likes": 9,
+        "src": "images/altai.svg",
+        "alt": "Цастай оройтой саарал Алтайн уулс",
+        "description": "",
+        "created_at": "2026-11-02T09:00:00+08:00"
+    },
+    {
+        "id": 3,
+        "title": "Говийн манхан",
+        "place": "Өмнөговь",
+        "category": "nature",
+        "likes": 15,
+        "src": "images/gobi.svg",
+        "alt": "Улбар шар өнгийн элсэн манханууд",
+        "description": "",
+        "created_at": "2026-11-03T09:00:00+08:00"
+    },
+    {
+        "id": 4,
+        "title": "Төв талбай",
+        "place": "Улаанбаатар",
+        "category": "city",
+        "likes": 6,
+        "src": "images/square.svg",
+        "alt": "Баганат цагаан барилга, ард нь хотын байшингууд",
+        "description": "",
+        "created_at": "2026-11-04T09:00:00+08:00"
+    },
+    {
+        "id": 5,
+        "title": "Зайсан толгой",
+        "place": "Улаанбаатар",
+        "category": "city",
+        "likes": 7,
+        "src": "images/zaisan.svg",
+        "alt": "Ногоон толгой дээрх дугуй хөшөө, доор нь хот",
+        "description": "",
+        "created_at": "2026-11-05T09:00:00+08:00"
+    },
+    {
+        "id": 6,
+        "title": "Шөнийн гудамж",
+        "place": "Улаанбаатар",
+        "category": "night",
+        "likes": 4,
+        "src": "images/street.svg",
+        "alt": "Шөнийн гудамж, байшингийн шар гэрэлтэй цонхнууд",
+        "description": "",
+        "created_at": "2026-11-06T09:00:00+08:00"
+    },
+    {
+        "id": 7,
+        "title": "Сүүн зам",
+        "place": "Тэрэлж",
+        "category": "night",
+        "likes": 11,
+        "src": "images/milkyway.svg",
+        "alt": "Одтой шөнийн тэнгэрт Сүүн зам, доор нь гэр",
+        "description": "",
+        "created_at": "2026-11-07T09:00:00+08:00"
+    },
+    {
+        "id": 8,
+        "title": "Мэлхий хад",
+        "place": "Тэрэлж",
+        "category": "nature",
+        "likes": 8,
+        "src": "images/terelj.svg",
+        "alt": "Ногоон уулсын дундах том хад, нарс модод",
+        "description": "",
+        "created_at": "2026-11-08T09:00:00+08:00"
+    },
+    {
+        "id": 9,
+        "title": "Хотын гэрэл",
+        "place": "Улаанбаатар",
+        "category": "night",
+        "likes": 5,
+        "src": "images/lights.svg",
+        "alt": "Сарны доорх хотын цэнхэр гэрэлтэй байшингууд",
+        "description": "",
+        "created_at": "2026-11-09T09:00:00+08:00"
+    }
+]

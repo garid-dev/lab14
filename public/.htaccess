@@ -1,0 +1,8 @@
+# Apache / XAMPP: /api/* хүсэлтийг api.php руу дамжуулна (built-in серверт router.php ижил үүрэгтэй).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^api(/.*)?$ api.php [QSA,L]
+
+<Files "router.php">
+  Require all denied
+</Files>

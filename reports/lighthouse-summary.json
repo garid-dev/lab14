@@ -1,0 +1,26 @@
+{
+  "gallery mobile": {
+    "Performance": 94,
+    "Accessibility": 100,
+    "Best Practices": 100,
+    "SEO": 100
+  },
+  "gallery desktop": {
+    "Performance": 99,
+    "Accessibility": 100,
+    "Best Practices": 100,
+    "SEO": 100
+  },
+  "submit mobile": {
+    "Performance": 99,
+    "Accessibility": 100,
+    "Best Practices": 100,
+    "SEO": 100
+  },
+  "submit desktop": {
+    "Performance": 100,
+    "Accessibility": 100,
+    "Best Practices": 100,
+    "SEO": 100
+  }
+}

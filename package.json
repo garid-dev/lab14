@@ -1,0 +1,18 @@
+{
+  "name": "lab14-php-server",
+  "private": true,
+  "type": "module",
+  "description": "Лаб 14: Node серверийг PHP-ээр сольж, frontend өөрчлөлтгүй ажиллуулах",
+  "scripts": {
+    "start": "php -S localhost:8000 -t public public/router.php",
+    "start:node": "node node-server/server.mjs",
+    "test": "php tests/run.php",
+    "test:e2e": "node tools/frontend-e2e.mjs php && node tools/frontend-e2e.mjs node",
+    "race": "php experiments/concurrent_likes.php",
+    "lighthouse": "node tools/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "lighthouse": "^12.0.0",
+    "puppeteer-core": "^24.0.0"
+  }
+}
