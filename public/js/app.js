@@ -4,7 +4,7 @@ import { toggleInSet } from "./counter.js";
 import { initTabs } from "./tabs.js";
 import { initLightbox } from "./lightbox.js";
 import { highlight, initEcho, renderEcho } from "./echo.js";
-import { fetchPhotos, likePhoto } from "./api.js";
+import { fetchPhotos, isStaticPreview, likePhoto } from "./api.js";
 
 const PER_PAGE = 6;
 const LIKED_KEY = "mongol-ongo:liked";
@@ -19,6 +19,13 @@ const sortSelect = document.getElementById("sort");
 const prevButton = document.getElementById("page-prev");
 const nextButton = document.getElementById("page-next");
 const pageStatus = document.getElementById("page-status");
+
+if (isStaticPreview) {
+  document.querySelector(".eyebrow").textContent = "Галерей · статик preview";
+  document.querySelector('.site-header__actions a[href="submit.php"]')?.remove();
+  document.querySelector(".site-footer p").textContent =
+    "GitHub Pages · статик preview · like энэ хөтөчид хадгалагдана; зураг нэмэхэд PHP сервер шаардлагатай.";
+}
 
 function readLiked() {
   try {

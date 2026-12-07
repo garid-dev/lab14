@@ -1,6 +1,9 @@
-// Серверийн REST API-тай харьцах цорын ганц газар.
-// Харьцангуй зам ("api/...") тул Node, PHP built-in сервер, Apache дэд хавтас — аль дээр ч ажиллана.
+// Node/PHP REST API болон GitHub Pages-ийн статик preview-г сонгох цорын ганц газар.
+// Серверийн API зам харьцангуй тул Apache-ийн дэд хавтаст ч ажиллана.
+import { fetchPreviewPhotos, likePreviewPhoto } from "./static-preview.js";
+
 const BASE = "api";
+export const isStaticPreview = globalThis.location?.hostname.endsWith(".github.io") ?? false;
 
 export class ApiError extends Error {
   constructor(status, body) {
@@ -23,6 +26,8 @@ async function request(path, options = {}) {
 
 /** GET /api/photos?q=&category=&sort=&page=&per_page= → { items, page, pages, total, ... } */
 export function fetchPhotos(params, signal) {
+  if (isStaticPreview) return fetchPreviewPhotos(params, signal);
+
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value !== "" && value !== null && value !== undefined) query.set(key, String(value));
@@ -32,5 +37,7 @@ export function fetchPhotos(params, signal) {
 
 /** POST (like) эсвэл DELETE (like буцаах) /api/photos/:id/like → { id, likes } */
 export function likePhoto(id, liked) {
+  if (isStaticPreview) return likePreviewPhoto(id, liked);
+
   return request(`/photos/${encodeURIComponent(id)}/like`, { method: liked ? "POST" : "DELETE" });
 }
