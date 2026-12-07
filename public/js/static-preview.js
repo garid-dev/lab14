@@ -1,4 +1,4 @@
-const PHOTOS_URL = new URL("../data/photos.seed.json", import.meta.url);
+const PHOTOS_URL = new URL("../../data/photos.seed.json", import.meta.url);
 const LIKES_KEY = "lab14:github-pages-preview-likes";
 let seedPhotos;
 
