@@ -38,7 +38,14 @@ test('POST /api/photos зөв JSON → 201 + Location', function () use ($api) {
     $r = $api('POST', '/api/photos', [], json_encode(['title' => 'Хархорин', 'place' => 'Өвөрхангай', 'category' => 'city', 'image' => 'square']));
     assert_same([201, '/api/photos/10', 10], [$r['status'], $r['headers']['Location'], $r['body']['id']]);
 });
-test('POST /api/photos буруу JSON → 400, массив биш JSON → 400', fn () => assert_same([400, 400], [$api('POST', '/api/photos', [], '{title:')['status'], $api('POST', '/api/photos', [], '"text"')['status']]));
+test('POST /api/photos буруу JSON болон объект биш JSON → 400', fn () => assert_same(
+    [400, 400, 400],
+    [
+        $api('POST', '/api/photos', [], '{title:')['status'],
+        $api('POST', '/api/photos', [], '"text"')['status'],
+        $api('POST', '/api/photos', [], '[]')['status'],
+    ],
+));
 test('POST /api/photos шалгалт амжилтгүй → 422 + errors', function () use ($api) {
     $r = $api('POST', '/api/photos', [], '{}');
     assert_same([422, ['title', 'place', 'category', 'image']], [$r['status'], array_keys($r['body']['errors'])]);

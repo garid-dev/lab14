@@ -8,8 +8,35 @@
 
 PHP 8.1+ ба `mbstring` өргөтгөл хэрэгтэй (XAMPP-д анхнаасаа идэвхтэй байдаг).
 
+### Windows (PowerShell)
+
+Workspace-ийн үндсэн хавтаснаас Лаб 14 серверийг зөв хавтаснаас асаана:
+
+```powershell
+.\webzohiomj\lab14\run-lab14.ps1
+```
+
+Дараа нь **http://127.0.0.1:8000/** хаягийг нээнэ. Галерейн `index.html` нь `webzohiomj\lab14\public` дотор бий. Workspace-ийн үндсэн `webzohiomj\index.html` нь өөр хуудас тул түүнийг нээж болохгүй; мөн `public\index.html`-ийг `file://`-ээр нээвэл API хүсэлт ажиллахгүй.
+
+Launcher ашиглахгүй бол:
+
+```powershell
+Set-Location .\webzohiomj\lab14
+php -S 127.0.0.1:8000 -t public public/router.php
+```
+
+Хэрэв PHP PATH-д байхгүй (жишээ нь XAMPP-д) бол launcher-ийн өмнө `PHP_BINARY`-г зааж өгнө:
+
+```powershell
+$env:PHP_BINARY = 'C:\xampp\php\php.exe'
+.\webzohiomj\lab14\run-lab14.ps1
+```
+
+### Linux / macOS
+
 ```bash
 # PHP built-in сервер (router.php нь /api/*-ийг api.php руу дамжуулна)
+cd webzohiomj/lab14
 php -S localhost:8000 -t public public/router.php
 # → http://localhost:8000/            галерей
 # → http://localhost:8000/submit.php  зураг нэмэх маягт (JavaScript-гүй ажиллана)
@@ -97,8 +124,8 @@ reports/                Lighthouse тайлан
 
 | Горим | Бодит (3 давталт) | Алдагдсан like | Хугацаа |
 |---|---|---|---|
-| `flock(LOCK_EX)` | 1612, 1612, 1612 | **0%** | 14.6–20.5 с |
-| flock-гүй | 276, 303, 337 | **80–84%** | 4.0–5.6 с |
+| `flock(LOCK_EX)` | 1612, 1612, 1612 | **0%** | 13.05–17.83 с |
+| flock-гүй | 254, 298, 307 | **81.6–84.9%** | 3.01–5.32 с |
 
 Түгжээгүй үед олон процесс нэг утгыг зэрэг уншиж, бүгд ижил "+1"-ийг бичдэг тул like алдагддаг (lost update). Мөн хагас бичигдсэн (хоосон) файлыг уншиж like-ийг алгасдаг. Түгжээ нь бүх like-ийг хадгалдаг ч хүсэлтүүдийг дараалалд оруулдаг тул 3–4 дахин удаан. Node-д энэ асуудал гардаггүй, учир нь нэг процесс, нэг thread дээр ажилладаг. PHP-д хүсэлт бүр тусдаа процесс тул түгжээ заавал хэрэгтэй. Дэлгэрэнгүйг [experiments/RESULTS.md](experiments/RESULTS.md)-с үзнэ үү.
 

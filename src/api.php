@@ -59,14 +59,14 @@ function api_match(string $path, array $query, string $body, string $file): ?arr
                 'GET' => fn () => api_response(200, list_photos($file, $query)),
                 'POST' => function () use ($body, $file): array {
                     try {
-                        $input = json_decode($body, true, 16, JSON_THROW_ON_ERROR);
+                        $input = json_decode($body, false, 16, JSON_THROW_ON_ERROR);
                     } catch (JsonException) {
                         return api_error(400, 'JSON буруу байна.');
                     }
-                    if (!is_array($input)) {
+                    if (!$input instanceof stdClass) {
                         return api_error(400, 'JSON объект хүлээж байна.');
                     }
-                    $result = create_photo($file, $input);
+                    $result = create_photo($file, get_object_vars($input));
                     if (!$result['ok']) {
                         return api_error(422, 'Шалгалт амжилтгүй.', [], ['errors' => $result['errors']]);
                     }
